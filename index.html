@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2
 .half.l{left:0;padding:12px 13px 12px 12px}
 .half.r{left:50%;padding:12px 12px 12px 13px}
 .half>.page{flex:1;min-width:0}
-.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:5;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.45,.05,.3,1)}
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:5;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.28,.2,.42,.97)}
 .leaf.fwd{left:50%;transform-origin:0 50%}
 .leaf.fwd.go{transform:rotateY(-180deg)}
 .leaf.back{left:0;transform-origin:100% 50%}
@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2
 .leaf .half{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .half.l{background:linear-gradient(90deg,rgba(80,50,20,.08),transparent 6%),var(--paper)}.half.r{background:linear-gradient(270deg,rgba(80,50,20,.08),transparent 6%),var(--paper)}.half.clear{background:transparent}
 .half.board{box-shadow:0 4px 0 16px #61382a}.half.r.board{clip-path:inset(-40px -40px -40px 0)}.half.l.board{clip-path:inset(-40px 0 -40px -40px)}.half.clear.board{background:#61382a}
-.leaf.go .half:not(.clear):not(.board){animation:flipsh .85s cubic-bezier(.45,.05,.3,1)}@keyframes flipsh{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 22px rgba(0,0,0,.22)}}
+.leaf.go .half:not(.clear):not(.board){animation:flipsh .8s cubic-bezier(.28,.2,.42,.97)}@keyframes flipsh{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 22px rgba(0,0,0,.22)}}
 .leaf .bk{transform:rotateY(180deg)}
 .leaf.m{left:0;width:100%;transform-origin:0 50%;transition:transform .7s ease,opacity .7s ease}
 .leaf.m>.spread{visibility:visible}
@@ -610,7 +610,7 @@ CHAPTERS.forEach((ch,n)=>{SP.push({t:'ch',id:'pog-'+ch.id,ch,n:n+1});RECIPES.fil
 const html=SP.map((s,i)=>{
  if(s.t=='cover')return `<section class="spread closed" id="naslovna" aria-label="Naslovna">
 <div class="page l blank" aria-hidden="true"></div>
-<div class="page r cover" style="${themeVars(mine.theme)}"><div class="ctitle"><h1>${bookTitle()}</h1><p class="tag"><span>Jesti sa <i>uživanjem</i>, do poslednjeg zalogaja.</span><span class="nr">No regrets ♥</span></p></div><div class="cscene">${coverArt()}</div>${!sb?'':me?'<button type="button" class="cedit" data-cover="1">✎ Uredi naslovnu</button>':'<div class="cauth"><button type="button" data-auth="in">Prijavi se</button><button type="button" class="pri" data-auth="up">Napravi nalog</button></div>'}<button type="button" class="open" data-go="sadrzaj" aria-label="Otvori knjigu">Otvori ›</button></div></section>`;
+<div class="page r cover" style="${themeVars(mine.theme)}"><div class="ctitle"><h1>${bookTitle()}</h1></div><div class="cscene">${coverArt()}</div>${!sb?'':me?'<button type="button" class="cedit" data-cover="1">✎ Uredi naslovnu</button>':'<div class="cauth"><button type="button" data-auth="in">Prijavi se</button><button type="button" class="pri" data-auth="up">Napravi nalog</button></div>'}<button type="button" class="open" data-go="sadrzaj" aria-label="Otvori knjigu">Otvori ›</button></div></section>`;
  if(s.t=='toc')return `<section class="spread" id="sadrzaj" aria-label="Sadržaj">
 <div class="page l endp"></div>
 <div class="page r txt toc"><h2>Sadržaj</h2>${sb?'<div class="tocb"><button type="button" class="addr" data-add="1">＋ Dodaj svoj recept</button><button type="button" class="ghostb" data-find="1">🔍 Pretraži recepte svih</button></div>':''}<div class="chs">${CHAPTERS.map(ch=>`<div style="--c:${ch.c}"><h4>${ch.name}</h4>${RECIPES.filter(r=>r.ch==ch.id).map(row).join('')||'<p class="empty">Još nema recepata.</p>'}</div>`).join('')}</div>
@@ -678,7 +678,7 @@ function go(i){
    show(i)};
  }
  const imgs=parts.flatMap(p=>[...p.querySelectorAll('img')]);imgs.forEach(m=>m.loading='eager');
- Promise.race([Promise.all(imgs.map(m=>m.decode?m.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,300))]).then(()=>{
+ Promise.race([Promise.all(imgs.map(m=>m.decode?m.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,60))]).then(()=>{
   mount();
   void leaf.getBoundingClientRect();leaf.classList.add('go');
   setTimeout(()=>{if(after)after();els.forEach(e=>e.remove());busy=false;if(pend){pend=false;refresh()}},nar?720:860)});
